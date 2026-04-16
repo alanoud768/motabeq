@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطابق | مساعد مراجعة العقود</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="/static/favicon.jpeg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+  <div class="page">
+    <header class="gov-topbar">
+      <div class="gov-brand">
+        <img src="/static/brand-icon.svg" alt="شعار مطابق" class="gov-brand-icon" />
+        <span>مطابق</span>
+      </div>
+     
+    </header>
+
+    <header class="topbar">
+      <div class="hero-copy">
+        <p class="eyebrow">منصة مراجعة العقود</p>
+        <h1>مساعد ذكي لمراجعة العقود والامتثال</h1>
+        <p class="subtext">
+          راجع البنود التعاقدية، استخرج الملاحظات الجوهرية، واعرض صياغات مقترحة بلغة عربية واضحة ومهنية.
+        </p>
+      </div>
+
+      <div class="topbar-actions">
+        <input type="file" id="pdfFileInput" accept=".pdf" hidden>
+        <button class="secondary-btn" id="uploadPdfBtn">رفع PDF</button>
+        <button class="primary-btn send-hero-btn">ابدأ التحليل</button>
+      </div>
+    </header>
+
+    <main class="layout" id="mainLayout">
+      <section class="chat-panel card">
+        <div class="chat-header">
+          <div>
+            <h2>مساحة المراجعة</h2>
+          </div>
+        </div>
+
+        <div class="messages">
+          <div class="message bot-message">
+            <p>
+              أهلاً بك. أرسل نص العقد أو ارفع ملف PDF لبدء المراجعة.
+            </p>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <textarea placeholder="ألصق نص العقد هنا أو اكتب ما الذي تريد مراجعته..."></textarea>
+          <button class="primary-btn send-btn">إرسال</button>
+        </div>
+      </section>
+
+      <aside class="sidebar" id="summarySidebar" style="display: none;">
+        <section class="card summary-card">
+          <h2>ملخص سريع</h2>
+          <div class="summary-grid">
+            <div class="metric-box">
+              <span>نسبة الامتثال</span>
+              <strong>0%</strong>
+            </div>
+
+            <div class="metric-box">
+              <span>المحتوى المحلي</span>
+              <strong>0%</strong>
+            </div>
+
+            <div class="metric-box">
+              <span>درجة المخاطر</span>
+              <strong>0/100</strong>
+            </div>
+
+            <div class="metric-box">
+              <span>التقدير المالي الأولي</span>
+              <strong>يتطلب التقدير المالي الأولي مزيداً من المعلومات</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card alert-card">
+          <h2>ملاحظات مهمة</h2>
+
+          <div class="alert-box">
+            <h3>الملاحظة الرئيسية</h3>
+            <p>ستظهر هنا أهم الملاحظة بعد اكتمال التحليل.</p>
+          </div>
+
+          <div class="alert-box">
+            <h3>التحليل والأثر</h3>
+            <p>سيظهر هنا ملخص مختصر للأثر التنظيمي أو المالي.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

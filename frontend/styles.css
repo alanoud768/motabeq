@@ -1,0 +1,538 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #ecefe8;
+  --surface: #ffffff;
+  --surface-soft: #f7faf7;
+  --border: #d8e2db;
+  --text: #183028;
+  --muted: #61736a;
+  --brand: #0f5132;
+  --brand-deep: #0c3f27;
+  --brand-soft: #ebf4ef;
+  --danger-soft: #fff4f3;
+  --danger-border: #f2cdcb;
+  --shadow: 0 16px 38px rgba(14, 44, 31, 0.08);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: "Tajawal", sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(15, 81, 50, 0.08), transparent 22%),
+    radial-gradient(circle at top left, rgba(15, 81, 50, 0.06), transparent 24%),
+    linear-gradient(180deg, #f3f6f0 0%, var(--bg) 100%);
+  color: var(--text);
+}
+
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gov-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #114f34 0%, #0b3e28 100%);
+  color: #fff;
+  padding: 18px 26px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.gov-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  line-height: 1;
+}
+
+.gov-brand span {
+  display: inline-block;
+  line-height: 1;
+  transform: translateY(-0.5px);
+}
+
+.gov-brand-icon {
+  width: 46px;
+  height: 46px;
+  display: block;
+  flex: 0 0 auto;
+}
+
+.gov-badge {
+  font-size: 18px;
+  font-weight: 700;
+  opacity: 0.95;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 22px 24px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy {
+  max-width: 700px;
+}
+
+.eyebrow {
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.topbar h1 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  line-height: 1.12;
+  margin-bottom: 8px;
+}
+
+.subtext {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.primary-btn,
+.secondary-btn {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 20px;
+  cursor: pointer;
+  font-family: "Tajawal", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.primary-btn {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(15, 81, 50, 0.2);
+}
+
+.primary-btn:hover {
+  background: var(--brand-deep);
+  transform: translateY(-1px);
+}
+
+.secondary-btn {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1px solid #cfe0d4;
+}
+
+.secondary-btn:hover {
+  background: #e4efe8;
+  transform: translateY(-1px);
+}
+
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "chat";
+  gap: 24px;
+  min-height: 0;
+}
+
+.layout.with-summary {
+  grid-template-columns: minmax(0, 2.35fr) 310px;
+  grid-template-areas: "chat sidebar";
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.chat-panel {
+  grid-area: chat;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5ece7;
+  margin-bottom: 18px;
+}
+
+.chat-header h2 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.chat-header p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 760px;
+}
+
+.chat-header-badge {
+  background: #eff6f2;
+  border: 1px solid #d6e4da;
+  color: var(--brand);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.messages {
+  flex: 1;
+  min-height: 440px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: 4px;
+}
+
+.message {
+  max-width: min(82%, 900px);
+  padding: 14px 18px;
+  border-radius: 18px;
+  line-height: 1.9;
+  word-break: break-word;
+}
+
+.user-message {
+  background: #dff0e5;
+  align-self: flex-start;
+}
+
+.bot-message {
+  background: #f4f7f5;
+  align-self: flex-end;
+}
+
+.messages > .bot-message:first-child {
+  max-width: min(64%, 700px);
+  background: #f6f8f6;
+}
+
+.bot-message.result-message {
+  max-width: 100%;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+}
+
+.chat-input-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e5ece7;
+}
+
+.chat-input-area textarea {
+  flex: 1;
+  min-height: 92px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  resize: none;
+  font-family: "Tajawal", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  background: #fcfdfc;
+}
+
+.send-btn {
+  min-width: 124px;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.summary-card h2,
+.alert-card h2 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.summary-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.metric-box {
+  background: var(--surface-soft);
+  border: 1px solid #ebf0ec;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.metric-box span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.metric-box strong {
+  display: block;
+  font-size: 28px;
+  color: var(--text);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.alert-card {
+  background: linear-gradient(180deg, #fffdfd 0%, var(--danger-soft) 100%);
+  border: 1px solid var(--danger-border);
+}
+
+.alert-box {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--danger-border);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.alert-box + .alert-box {
+  margin-top: 12px;
+}
+
+.alert-box h3 {
+  color: #b33b31;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.alert-box p {
+  color: #6c4d49;
+  line-height: 1.8;
+}
+
+.result-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbf8 100%);
+  border: 1px solid #dbe7de;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 10px 24px rgba(15, 61, 46, 0.08);
+}
+
+.result-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.result-metrics-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.result-metric {
+  background: #f3f8f4;
+  border: 1px solid #dce9df;
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.result-metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.result-metric strong {
+  color: var(--text);
+  font-size: 24px;
+}
+
+.result-metric-wide {
+  grid-column: span 2;
+}
+
+.exposure-text {
+  font-size: 19px !important;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.result-section {
+  padding-top: 20px;
+  margin-top: 20px;
+  border-top: 1px solid #e6eeea;
+}
+
+.result-section h3 {
+  color: var(--brand);
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.result-section p {
+  color: #334155;
+  line-height: 2;
+  font-size: 17px;
+}
+
+.suggestion-section {
+  background: #f7faf7;
+  border: 1px solid #e0ebe3;
+  border-radius: 18px;
+  padding: 20px 18px;
+}
+
+.suggestion-section p {
+  color: #163a2d;
+  font-weight: 500;
+  line-height: 2.05;
+}
+
+.result-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff6e8;
+  border: 1px solid #f2d7a6;
+  color: #8a5a00;
+  line-height: 1.8;
+}
+
+.messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages::-webkit-scrollbar-thumb {
+  background: #c8d6cc;
+  border-radius: 999px;
+}
+
+@media (max-width: 1100px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topbar-actions {
+    justify-content: flex-start;
+  }
+
+  .layout.with-summary {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "chat"
+      "sidebar";
+  }
+
+  .messages {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 16px;
+  }
+
+  .gov-topbar {
+    padding: 16px 18px;
+  }
+
+  .gov-brand {
+    font-size: 28px;
+    gap: 5px;
+  }
+
+  .gov-brand span {
+    transform: translateY(0);
+  }
+
+  .gov-brand-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .topbar {
+    padding: 20px 18px;
+  }
+
+  .topbar-actions,
+  .chat-input-area {
+    flex-direction: column;
+  }
+
+  .primary-btn,
+  .secondary-btn,
+  .send-btn,
+  .send-hero-btn {
+    width: 100%;
+  }
+
+  .chat-header {
+    flex-direction: column;
+  }
+
+  .result-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .result-metrics-four {
+    grid-template-columns: 1fr;
+  }
+
+  .result-metric-wide {
+    grid-column: auto;
+  }
+
+  .message {
+    max-width: 100%;
+  }
+}
